@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/clock.ttf" as="font" type="font/ttf" crossorigin>
+<title>CLOCK Studio</title>
+<link rel="stylesheet" href="/clock.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true"><defs>
+<symbol id="icon-mark" viewBox="0 0 40 28"><circle cx="14" cy="14" r="11.3" stroke-width="1.9"/><circle cx="26" cy="14" r="12.25" stroke="none" fill="currentColor"/></symbol>
+<symbol id="icon-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.8 2.8 0 1 1 4.3 2.42C12.5 12.07 12 12.5 12 13.8m0 3v.04"/></symbol>
+<symbol id="icon-add" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="icon-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="icon-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="icon-dots" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="4.5" cy="12" r="1.65"/><circle cx="12" cy="12" r="1.65"/><circle cx="19.5" cy="12" r="1.65"/></g></symbol>
+<symbol id="icon-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3Zm11 0h3v3h-3v4m7-7v3m0 4h-4"/><path d="M6.5 6.5h.01m11 0h.01m-11 11h.01" stroke-width="2.2"/></symbol>
+<symbol id="icon-play" viewBox="0 0 24 24"><path d="M7 4.5l12 7.5L7 19.5Z" fill="currentColor" stroke-width="1.2"/></symbol>
+<symbol id="icon-send" viewBox="0 0 24 24"><path d="M8 7l4-4 4 4M12 3v12m-5-5H4v11h16V10h-3"/></symbol>
+<symbol id="icon-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="icon-tune" viewBox="0 0 24 24"><path d="M3 7h8m4 0h6M3 17h4m4 0h10"/><circle cx="13" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+<symbol id="icon-duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol id="icon-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 5V3h6v2M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+<symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="icon-link" viewBox="0 0 24 24"><path d="M8 12l-2 2a4.2 4.2 0 0 0 6 6l4-4a4.2 4.2 0 0 0 0-6M16 12l2-2a4.2 4.2 0 0 0-6-6L8 8a4.2 4.2 0 0 0 0 6"/></symbol>
+<symbol id="icon-replay" viewBox="0 0 24 24"><path d="M4 10a8.25 8.25 0 1 1 1.75 8M4 4v6h6"/></symbol>
+<symbol id="icon-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="icon-pencil" viewBox="0 0 24 24"><path d="M4 16 17 3l4 4L8 20l-5 1 1-5Zm10-10 4 4"/></symbol>
+<symbol id="icon-key" viewBox="0 0 24 24"><circle cx="8" cy="9" r="3.6"/><path d="M1.7 20v-1.3c0-5.1 10-5.1 10 0V20M18 12v8m0-3h2"/><circle cx="18" cy="9" r="3"/></symbol>
+<symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="icon-exit" viewBox="0 0 24 24"><path d="M10 3H5v18h5m-1-9h13m-5-5 5 5-5 5"/></symbol>
+<symbol id="icon-pause" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16"/></symbol>
+</defs></svg>
+<main id="gate" hidden>
+  <div id="entry">
+    <div class="brand"><svg aria-hidden="true"><use href="#icon-mark"/></svg><strong>CLOCK</strong><span>Studio</span></div>
+    <h1 class="sr" data-i="listTitle"></h1>
+    <button id="signIn" class="primary"><svg aria-hidden="true"><use href="#icon-key"/></svg><span data-i="signIn"></span></button>
+    <p role="alert" id="gateError" class="note" hidden></p>
+    <button type="button" id="gateCopy" class="bare" data-i="copyLink" hidden></button>
+    <a href="/create" class="bare" data-i="create"></a>
+  </div>
+</main>
+<main id="home" hidden>
+  <header class="rail">
+    <div class="brand"><svg><use href="#icon-mark"/></svg><strong>CLOCK</strong><span>Studio</span></div>
+    <div class="actions"><button id="language" class="bare"></button><button id="account" class="bare"><svg><use href="#icon-key"/></svg></button></div>
+  </header>
+  <section class="shelf" aria-labelledby="listTitle">
+    <div class="row shelfHeading">
+      <h1 id="listTitle" data-i="listTitle" tabindex="-1">時計の一覧</h1>
+      <button id="create" class="primary"><svg><use href="#icon-add"/></svg><span data-i="create">時計をつくる</span></button>
+    </div>
+    <p id="memory" class="note" hidden></p>
+    <div id="rows"></div>
+    <p id="empty" data-i="empty" class="place" hidden></p>
+  </section>
+</main>
+<main id="workspace" hidden>
+  <header id="editBar" class="rail">
+    <button id="backList" class="bare"><svg><use href="#icon-back"/></svg><span data-i="list"></span></button>
+    <div class="actions">
+      <button id="more" class="bare"><svg><use href="#icon-dots"/></svg></button>
+      <button id="save" class="primary" data-i="save"></button>
+    </div>
+  </header>
+  <section id="stage" aria-label="CLOCK">
+    <div id="art">
+      <canvas id="dial" aria-hidden="true"></canvas>
+      <div id="targets" hidden>
+        <button id="chooseDate" class="tap"></button>
+        <button id="chooseSite" class="tap"><span class="destination"><svg><use href="#icon-qr"/></svg><span id="siteName"></span></span></button>
+        <button id="chooseTime" class="tap"></button>
+      </div>
+      <time class="sr" id="srtime"></time>
+      <a id="qrTap" hidden rel="noopener noreferrer" target="_blank"></a>
+      <div id="caption" class="filmtext" dir="auto"></div>
+      <div id="filmLinks" class="filmtext"></div>
+    </div>
+    <div id="announce" class="sr" role="status"></div>
+    <a id="late" rel="noopener noreferrer" target="_blank" hidden></a>
+  </section>
+  <footer id="editFooter">
+    <div id="hint" data-i="hint"></div>
+    <div class="bottomActions">
+      <button id="try" class="outline"><svg><use href="#icon-play"/></svg><span data-i="preview"></span></button>
+      <button hidden id="use" class="outline"><svg><use href="#icon-send"/></svg><span data-i="use"></span></button>
+    </div>
+  </footer>
+  <div id="playBar" hidden>
+    <button id="stop" class="bare"><svg><use href="#icon-close"/></svg><span data-i="closePlay"></span></button>
+    <button id="expand" class="bare"><svg><use href="#icon-expand"/></svg></button>
+  </div>
+  <div id="transport" hidden>
+    <button id="replay"><svg><use href="#icon-replay"/></svg></button>
+    <button id="last" data-i="last"></button>
+    <button id="instant" data-i="instant"></button>
+    <button id="after" data-i="after"></button>
+  </div>
+</main>
+<main id="broken" class="shelf" hidden><h1 data-i="broken"></h1><p id="reason" data-i="brokenInfo"></p><button id="retry" class="outline" data-i="retry"></button></main>
+<dialog id="sheet" aria-labelledby="title">
+  <form id="panel" novalidate>
+    <div class="row top">
+      <button type="button" class="bare" id="previous" hidden><svg><use href="#icon-back"/></svg></button>
+      <h2 id="title"></h2>
+      <button type="button" class="bare" id="dismiss"><svg><use href="#icon-close"/></svg></button>
+    </div>
+    <div id="fields"></div>
+    <div id="error" role="alert" hidden></div>
+    <button type="submit" class="primary wide" id="apply"></button>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>ブラウザでJavaScriptを有効にしてください。Enable JavaScript to use CLOCK.</noscript>
+<script src="/clock.js"></script>
+</body>
+</html>
