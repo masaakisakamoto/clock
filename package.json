@@ -1,0 +1,21 @@
+{
+  "name": "clock-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An interactive clock that becomes a QR code at a time you choose.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.2.0"
+  },
+  "scripts": {
+    "build": "node build-clock.mjs",
+    "start": "node build-clock.mjs && node server.mjs",
+    "test": "node build-clock.mjs && node --test *.test.mjs clock/tests/*.test.cjs",
+    "test:qr": "python3 -B clock/tests/qr_decode.py"
+  },
+  "dependencies": {
+    "@simplewebauthn/browser": "13.3.0",
+    "@simplewebauthn/server": "13.3.3"
+  },
+  "license": "UNLICENSED"
+}
