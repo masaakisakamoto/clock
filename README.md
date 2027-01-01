@@ -3,14 +3,14 @@
 **What if time itself could become a link?**
 
 <p align="center">
-  <a href="media/clock.mp4">
+  <a href="https://github.com/masaakisakamoto/clock/raw/refs/heads/main/media/clock.mp4">
     <picture>
       <source media="(prefers-reduced-motion: reduce)" srcset="media/clock.png">
       <img src="media/clock.gif" width="360" alt="At midnight in Tokyo, the digits of a clock dissolve into particles that assemble into a scannable QR code.">
     </picture>
   </a>
   <br>
-  <a href="media/clock.mp4">Full film · 40 seconds · MP4</a> · <a href="media/clock.png">View a still</a>
+  <a href="https://github.com/masaakisakamoto/clock/raw/refs/heads/main/media/clock.mp4">Download the film · 40 seconds · MP4</a> · <a href="media/clock.png">View a still</a>
 </p>
 
 For New Year’s Day 2027, I wanted everyone watching the same clock to have something to open together. The film begins at midnight in Tokyo. Thirty-five seconds later, the digits and dots have become a QR code.
